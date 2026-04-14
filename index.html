@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jack Horscraft | Build Your Second Layer</title>
+    <meta
+      name="description"
+      content="Capture attention. Build connection. Convert it into revenue. Strategic AI systems and conversion architecture for modern businesses."
+    />
+    <style>
+      :root {
+        --bg: #efe8df;
+        --bg-soft: #e6ddd1;
+        --paper: #f5efe6;
+        --ink: #202020;
+        --ink-soft: #4d4d4d;
+        --line: rgba(32, 32, 32, 0.08);
+        --orange: #d96628;
+        --orange-deep: #b94f18;
+        --charcoal: #2d2a28;
+        --white: #fffaf4;
+        --shadow: 0 18px 50px rgba(32, 32, 32, 0.08);
+        --radius: 22px;
+        --max-width: 1220px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(255, 255, 255, 0.4), transparent 30%),
+          radial-gradient(circle at bottom right, rgba(32, 32, 32, 0.03), transparent 30%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0)),
+          var(--bg);
+        color: var(--ink);
+        line-height: 1.45;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.18;
+        background-image:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+        mix-blend-mode: multiply;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(calc(100% - 32px), var(--max-width));
+        margin: 0 auto;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(14px);
+        background: rgba(239, 232, 223, 0.84);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 82px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+
+      .brand-mark {
+        width: 58px;
+        height: 58px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(32, 32, 32, 0.08);
+        box-shadow: var(--shadow);
+      }
+
+      .brand-mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .brand-text strong {
+        font-size: 0.95rem;
+        text-transform: uppercase;
+      }
+
+      .brand-text span {
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+
+      .nav-links a {
+        font-size: 0.97rem;
+        color: var(--ink-soft);
+      }
+
+      .nav-links a:hover {
+        color: var(--ink);
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 16px 26px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-size: 0.95rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease,
+          color 0.2s ease, border-color 0.2s ease;
+        cursor: pointer;
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+      }
+
+      .button-primary {
+        color: var(--white);
+        background: linear-gradient(180deg, #e37031, var(--orange));
+        box-shadow: 0 14px 28px rgba(217, 102, 40, 0.22);
+      }
+
+      .button-primary:hover {
+        background: linear-gradient(180deg, #eb7c41, var(--orange-deep));
+      }
+
+      .button-secondary {
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.35);
+        border-color: rgba(32, 32, 32, 0.1);
+      }
+
+      .button-secondary:hover {
+        background: rgba(255, 255, 255, 0.55);
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 64px 0 28px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.12fr) minmax(340px, 0.88fr);
+        gap: 36px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.42);
+        border: 1px solid rgba(32, 32, 32, 0.08);
+        font-size: 0.78rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink-soft);
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 28px;
+        height: 10px;
+        flex-shrink: 0;
+        border-radius: 999px;
+        background: var(--orange);
+        box-shadow: 18px 0 0 var(--charcoal);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        margin-top: 18px;
+        font-size: clamp(3rem, 8vw, 6.2rem);
+        line-height: 0.94;
+        letter-spacing: -0.06em;
+        text-transform: uppercase;
+        max-width: 9ch;
+      }
+
+      .hero-subhead {
+        margin-top: 22px;
+        font-size: clamp(1.15rem, 2vw, 1.5rem);
+        line-height: 1.2;
+        font-weight: 700;
+        color: var(--ink);
+        max-width: 26ch;
+      }
+
+      .hero-copy {
+        margin-top: 18px;
+        max-width: 60ch;
+        font-size: 1.08rem;
+        color: var(--ink-soft);
+      }
+
+      .hero-actions {
+        margin-top: 30px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .hero-note {
+        margin-top: 16px;
+        font-size: 0.92rem;
+        color: var(--ink-soft);
+      }
+
+      .hero-card {
+        position: relative;
+        min-height: 620px;
+        border-radius: 32px;
+        overflow: hidden;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.18)),
+          linear-gradient(135deg, #e5dccc, #f3ece2 36%, #d9d0c4 100%);
+        border: 1px solid rgba(32, 32, 32, 0.08);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(135deg, transparent 0 66%, rgba(217, 102, 40, 0.95) 66% 82%, rgba(45, 42, 40, 0.95) 82% 100%),
+          radial-gradient(circle at 100% 72%, rgba(45, 42, 40, 0.98) 0 24%, transparent 24.5%),
+          linear-gradient(180deg, transparent 0 72%, rgba(45, 42, 40, 0.08) 72% 100%);
+        opacity: 0.96;
+      }
+
+      .hero-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 82% 22%, rgba(255, 255, 255, 0.55), transparent 16%),
+          radial-gradient(circle at 15% 88%, rgba(255, 255, 255, 0.38), transparent 24%);
+        mix-blend-mode: screen;
+      }
+
+      .mock-browser {
+        position: absolute;
+        inset: 18px;
+        border-radius: 24px;
+        overflow: hidden;
+        border: 1px solid rgba(32, 32, 32, 0.08);
+        background: rgba(245, 239, 230, 0.9);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      }
+
+      .mock-browser-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        border-bottom: 1px solid rgba(32, 32, 32, 0.08);
+        background: rgba(255, 255, 255, 0.5);
+      }
+
+      .mock-dots {
+        display: flex;
+        gap: 8px;
+      }
+
+      .mock-dots span {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(32, 32, 32, 0.18);
+      }
+
+      .mock-url {
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(32, 32, 32, 0.08);
+        font-size: 0.82rem;
+        color: var(--ink-soft);
+      }
+
+      .mock-content {
+        position: relative;
+        height: calc(100% - 64px);
+        padding: 36px 34px 28px;
+      }
+
+      .mock-content .mini-brand {
+        width: 74px;
+        height: 74px;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(32, 32, 32, 0.08);
+        box-shadow: 0 12px 24px rgba(32, 32, 32, 0.1);
+      }
+
+      .mock-content .mini-brand img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .mock-title {
+        margin-top: 28px;
+        max-width: 7ch;
+        font-size: clamp(2.3rem, 4vw, 4rem);
+        line-height: 0.95;
+        letter-spacing: -0.06em;
+        text-transform: uppercase;
+      }
+
+      .mock-copy {
+        margin-top: 18px;
+        max-width: 25ch;
+        font-size: 1.04rem;
+        color: var(--ink-soft);
+      }
+
+      .mock-panels {
+        margin-top: 28px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .mock-panel {
+        padding: 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.46);
+        border: 1px solid rgba(32, 32, 32, 0.08);
+      }
+
+      .mock-panel strong {
+        display: block;
+        font-size: 0.82rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      .mock-panel span {
+        display: block;
+        margin-top: 8px;
+        font-size: 1.02rem;
+        font-weight: 700;
+      }
+
+      .section {
+        padding: 34px 0;
+      }
+
+      .section-card {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(32, 32, 32, 0.08);
+        border-radius: 32px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.18));
+        box-shadow: var(--shadow);
+      }
+
+      .section-card-inner {
+        padding: 36px;
+      }
+
+      .split-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0;
+        overflow: hidden;
+      }
+
+      .split-panel {
+        padding: 34px;
+        min-height: 350px;
+        position: relative;
+      }
+
+      .split-panel:first-child {
+        border-right: 1px solid rgba(32, 32, 32, 0.08);
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06));
+      }
+
+      .split-panel:last-child {
+        background:
+          linear-gradient(135deg, rgba(217, 102, 40, 0.08), rgba(45, 42, 40, 0.02)),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
+      }
+
+      .split-label {
+        display: inline-block;
+        margin-bottom: 18px;
+        font-size: 0.85rem;
+        font-weight: 800;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      .split-panel h2 {
+        max-width: 10ch;
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        line-height: 0.94;
+        letter-spacing: -0.05em;
+        text-transform: uppercase;
+      }
+
+      .split-panel p {
+        margin-top: 14px;
+        max-width: 42ch;
+        color: var(--ink-soft);
+        font-size: 1.02rem;
+      }
+
+      .pill-list {
+        margin-top: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .pill {
+        padding: 10px 14px;
+        border-radius: 999px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        background: rgba(255, 255, 255, 0.44);
+        border: 1px solid rgba(32, 32, 32, 0.08);
+      }
+
+      .split-panel:last-child .pill {
+        background: rgba(255, 255, 255, 0.58);
+      }
+
+      .statement {
+        padding: 22px 0 12px;
+      }
+
+      .statement p {
+        font-size: clamp(1.3rem, 2.3vw, 2rem);
+        line-height: 1.18;
+        letter-spacing: -0.03em;
+        max-width: 26ch;
+      }
+
+      .statement strong {
+        color: var(--orange-deep);
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+        gap: 24px;
+        align-items: stretch;
+      }
+
+      .copy-card,
+      .offer-card,
+      .contact-card {
+        border: 1px solid rgba(32, 32, 32, 0.08);
+        border-radius: 30px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.14));
+        box-shadow: var(--shadow);
+      }
+
+      .copy-card {
+        padding: 34px;
+      }
+
+      .section-kicker {
+        display: inline-block;
+        margin-bottom: 16px;
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+
+      .copy-card h2,
+      .offer-card h2,
+      .contact-card h2 {
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        line-height: 0.96;
+        letter-spacing: -0.05em;
+        text-transform: uppercase;
+        max-width: 11ch;
+      }
+
+      .copy-card p,
+      .offer-card p,
+      .contact-card p {
+        margin-top: 16px;
+        color: var(--ink-soft);
+        font-size: 1.02rem;
+        max-width: 58ch;
+      }
+
+      .feature-list {
+        margin: 26px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 14px;
+      }
+
+      .feature-list li {
+        display: grid;
+        grid-template-columns: 16px 1fr;
+        gap: 14px;
+        align-items: start;
+        font-size: 1rem;
+      }
+
+      .feature-list li::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        margin-top: 0.35em;
+        border-radius: 2px;
+        background: var(--orange);
+        box-shadow: 18px 0 0 var(--charcoal);
+      }
+
+      .brand-board {
+        position: relative;
+        min-height: 100%;
+        padding: 34px;
+        overflow: hidden;
+      }
+
+      .board-surface {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.08)),
+          linear-gradient(135deg, #ddd2c6, #f3ece3 40%, #d7ccbf 100%);
+      }
+
+      .board-surface::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(135deg, transparent 0 68%, rgba(217, 102, 40, 0.9) 68% 82%, rgba(45, 42, 40, 0.9) 82% 100%),
+          radial-gradient(circle at 85% 84%, rgba(45, 42, 40, 0.95) 0 18%, transparent 18.5%),
+          linear-gradient(180deg, transparent 0 80%, rgba(45, 42, 40, 0.08) 80% 100%);
+      }
+
+      .board-content {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: 20px;
+      }
+
+      .mini-sheet {
+        width: min(100%, 330px);
+        padding: 24px;
+        border-radius: 24px;
+        background: rgba(245, 239, 230, 0.92);
+        border: 1px solid rgba(32, 32, 32, 0.08);
+        box-shadow: 0 18px 32px rgba(32, 32, 32, 0.12);
+      }
+
+      .mini-sheet.dark {
+        margin-left: auto;
+        background: rgba(45, 42, 40, 0.95);
+        color: var(--white);
+      }
+
+      .mini-sheet .mini-mark {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        margin-bottom: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(32, 32, 32, 0.08);
+      }
+
+      .mini-sheet .mini-mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .mini-sheet h3 {
+        font-size: 2rem;
+        line-height: 0.95;
+        letter-spacing: -0.05em;
+        text-transform: uppercase;
+        max-width: 7ch;
+      }
+
+      .mini-sheet p {
+        margin-top: 12px;
+        font-size: 0.95rem;
+        color: inherit;
+        opacity: 0.78;
+        max-width: 24ch;
+      }
+
+      .offer-card {
+        padding: 34px;
+      }
+
+      .offer-meta {
+        margin-top: 24px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .offer-item {
+        padding: 18px 20px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.44);
+        border: 1px solid rgba(32, 32, 32, 0.08);
+      }
+
+      .offer-item strong {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 800;
+        color: var(--ink-soft);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .offer-item span {
+        display: block;
+        margin-top: 8px;
+        font-size: 1rem;
+        font-weight: 700;
+      }
+
+      .proof-row {
+        margin-top: 26px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .proof-chip {
+        padding: 10px 14px;
+        border-radius: 999px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        border: 1px solid rgba(32, 32, 32, 0.08);
+        background: rgba(255, 255, 255, 0.44);
+      }
+
+      .contact-card {
+        position: relative;
+        overflow: hidden;
+        padding: 34px;
+      }
+
+      .contact-card::before {
+        content: "";
+        position: absolute;
+        right: -140px;
+        bottom: -140px;
+        width: 360px;
+        height: 360px;
+        border-radius: 999px;
+        background: rgba(45, 42, 40, 0.1);
+      }
+
+      .contact-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 180px;
+        height: 180px;
+        background: linear-gradient(135deg, transparent 0 38%, rgba(217, 102, 40, 0.92) 38% 68%, rgba(45, 42, 40, 0.92) 68% 100%);
+      }
+
+      .contact-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .contact-actions {
+        margin-top: 26px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .email-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 16px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .site-footer {
+        padding: 24px 0 54px;
+        color: var(--ink-soft);
+        font-size: 0.92rem;
+      }
+
+      .site-footer .container {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .mobile-menu-button {
+        display: none;
+        border: 0;
+        background: transparent;
+        padding: 8px;
+        cursor: pointer;
+      }
+
+      .mobile-menu-button span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        margin: 5px 0;
+        background: var(--ink);
+      }
+
+      @media (max-width: 980px) {
+        .hero-grid,
+        .about-grid,
+        .split-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .split-panel:first-child {
+          border-right: 0;
+          border-bottom: 1px solid rgba(32, 32, 32, 0.08);
+        }
+
+        .hero-card {
+          min-height: 560px;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .nav {
+          min-height: 76px;
+        }
+
+        .mobile-menu-button {
+          display: block;
+        }
+
+        .nav-links {
+          position: absolute;
+          top: 76px;
+          left: 16px;
+          right: 16px;
+          display: none;
+          flex-direction: column;
+          align-items: stretch;
+          padding: 18px;
+          border-radius: 24px;
+          background: rgba(245, 239, 230, 0.96);
+          border: 1px solid rgba(32, 32, 32, 0.08);
+          box-shadow: var(--shadow);
+        }
+
+        .nav-links.open {
+          display: flex;
+        }
+
+        .nav-links .button {
+          width: 100%;
+        }
+
+        h1 {
+          max-width: 8ch;
+        }
+
+        .hero {
+          padding-top: 34px;
+        }
+
+        .section-card-inner,
+        .copy-card,
+        .offer-card,
+        .contact-card,
+        .split-panel,
+        .brand-board {
+          padding: 24px;
+        }
+
+        .mock-content {
+          padding: 24px 22px 22px;
+        }
+
+        .hero-card {
+          min-height: 500px;
+          border-radius: 26px;
+        }
+
+        .button {
+          width: 100%;
+        }
+
+        .site-footer .container {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="#top" aria-label="Jack Horscraft home">
+          <div class="brand-mark">
+              <img src="ASI Logo.png" alt="" />
+            </div>
+          <div class="brand-text">
+            <strong>Jack Horscraft</strong>
+            <span>Second Layer</span>
+          </div>
+        </a>
+
+        <button class="mobile-menu-button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav id="nav-links" class="nav-links" aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <a href="#audit">Audit</a>
+          <a href="#contact">Contact</a>
+          <a class="button button-primary" href="#contact">See Your Second Layer</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">Strategy. Structure. Systems.</div>
+            <h1>Build Your Second Layer</h1>
+            <p class="hero-subhead">Capture attention. Build connection. Convert it into revenue.</p>
+            <p class="hero-copy">
+              In a culture shaped by short attention spans and constant distraction, visibility alone is rarely enough.
+              I help businesses build the structure beneath the content, so attention has somewhere useful to go.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#contact">See Your Second Layer</a>
+            </div>
+            <p class="hero-note">Built for founder-led businesses, product-led brands, creator brands, and teams turning attention into commercial momentum.</p>
+          </div>
+
+          <div class="hero-card" aria-hidden="true">
+            <div class="mock-browser">
+              <div class="mock-browser-bar">
+                <div class="mock-dots"><span></span><span></span><span></span></div>
+                <div class="mock-url">jackhorscraft.com</div>
+              </div>
+              <div class="mock-content">
+                <div class="mini-brand"><img src="ASI Logo.png" alt="" /></div>
+                <h2 class="mock-title">Build Your Second Layer</h2>
+                <p class="mock-copy">The layer beneath the content. The structure behind attention. The path from interest to action.</p>
+                <div class="mock-panels">
+                  <div class="mock-panel">
+                    <strong>First Layer</strong>
+                    <span>Visibility, reach, clicks, attention</span>
+                  </div>
+                  <div class="mock-panel">
+                    <strong>Second Layer</strong>
+                    <span>Connection, capture, follow-up, conversion</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="split-heading">
+        <div class="container section-card">
+          <div class="split-grid">
+            <div class="split-panel">
+              <span class="split-label">The First Layer</span>
+              <h2 id="split-heading">Gets You Seen</h2>
+              <p>
+                Content, campaigns, posts, reach, clicks, views. This is where attention is generated, but not always held,
+                guided, or converted.
+              </p>
+              <div class="pill-list">
+                <span class="pill">Content</span>
+                <span class="pill">Reach</span>
+                <span class="pill">Traffic</span>
+                <span class="pill">Views</span>
+                <span class="pill">Interest</span>
+              </div>
+            </div>
+            <div class="split-panel">
+              <span class="split-label">The Second Layer</span>
+              <h2>Makes It Work</h2>
+              <p>
+                The system beneath the content. The structure that helps attention become connection, conversion, and clearer
+                revenue paths.
+              </p>
+              <div class="pill-list">
+                <span class="pill">Connection</span>
+                <span class="pill">Capture</span>
+                <span class="pill">Follow-up</span>
+                <span class="pill">Systems</span>
+                <span class="pill">Conversion</span>
+                <span class="pill">Revenue</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section statement">
+        <div class="container">
+          <p>
+            Most businesses do not have an <strong>attention problem</strong>.<br />
+            They have a <strong>what-happens-next problem</strong>.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="container about-grid">
+          <div class="copy-card">
+            <span class="section-kicker">About</span>
+            <h2>The Layer Beneath The Content</h2>
+            <p>
+              I help businesses build the structure beneath their marketing, so attention has somewhere useful to go.
+              That might mean better lead capture, clearer offers, stronger follow-up, more intelligent AI workflows,
+              or a more connected path from interest to action.
+            </p>
+            <p>
+              The goal is simple. Not more noise. Not more output for the sake of it. A more usable system that helps your
+              business turn attention into trust, momentum, and revenue.
+            </p>
+            <ul class="feature-list">
+              <li>Clarify what your content is actually driving, and where attention is being lost.</li>
+              <li>Design the structure beneath the content, from capture to follow-up to conversion.</li>
+              <li>Use AI where it improves speed, consistency, and execution, not just because it is available.</li>
+              <li>Create a more joined-up path from visibility to commercial action.</li>
+            </ul>
+          </div>
+
+          <div class="copy-card brand-board" aria-hidden="true">
+            <div class="board-surface"></div>
+            <div class="board-content">
+              <div class="mini-sheet">
+                <div class="mini-mark"><img src="ASI Logo.png" alt="" /></div>
+                <h3>Second Layer</h3>
+                <p>Capture attention. Build connection. Convert it into revenue.</p>
+              </div>
+              <div class="mini-sheet dark">
+                <div class="mini-mark"><img src="SI Logo.png" alt="" /></div>
+                <h3>Strategy With Structure</h3>
+                <p>Architecture, systems, implementation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="audit">
+        <div class="container">
+          <div class="offer-card">
+            <span class="section-kicker">Offer</span>
+            <h2>Second Layer Audit</h2>
+            <p>
+              A practical review of how your business currently captures attention, where that attention is being lost,
+              and what needs to exist beneath it to create stronger connection, better conversion, and clearer revenue paths.
+            </p>
+
+            <div class="offer-meta">
+              <div class="offer-item">
+                <strong>What you get</strong>
+                <span>A clear view of the gaps, friction points, and missed opportunities beneath your current marketing.</span>
+              </div>
+              <div class="offer-item">
+                <strong>Output</strong>
+                <span>A practical audit, fix list, and next-step system direction you can act on immediately.</span>
+              </div>
+              <div class="offer-item">
+                <strong>Designed for</strong>
+                <span>Founder-led businesses, product-led brands, creator brands, and teams that want stronger commercial follow-through.</span>
+              </div>
+            </div>
+
+            <div class="proof-row" aria-label="Example sectors">
+              <span class="proof-chip">Hospitality</span>
+              <span class="proof-chip">Content businesses</span>
+              <span class="proof-chip">Product-led brands</span>
+              <span class="proof-chip">Creator brands</span>
+              <span class="proof-chip">Service businesses</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="contact-card">
+            <div class="contact-content">
+              <span class="section-kicker">Contact</span>
+              <h2>See Your Second Layer</h2>
+              <p>
+                If you already have attention, but you know there is more commercial value sitting underneath it,
+                let's map what comes next.
+              </p>
+              <div class="contact-actions">
+                <a class="button button-primary" href="mailto:hello@jackhorscraft.com?subject=Second%20Layer%20Audit">See Your Second Layer</a>
+                <a class="button button-secondary" href="mailto:hello@jackhorscraft.com?subject=Enquiry%20from%20jackhorscraft.com">Email Jack</a>
+              </div>
+              <a class="email-link" href="mailto:hello@jackhorscraft.com">hello@jackhorscraft.com</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <span>© <span id="year"></span> Jack Horscraft</span>
+        <span>Second Layer · Strategy, structure, systems</span>
+      </div>
+    </footer>
+
+    <script>
+      const menuButton = document.querySelector('.mobile-menu-button');
+      const navLinks = document.querySelector('#nav-links');
+      const year = document.querySelector('#year');
+
+      if (year) {
+        year.textContent = new Date().getFullYear();
+      }
+
+      if (menuButton && navLinks) {
+        menuButton.addEventListener('click', () => {
+          const isOpen = navLinks.classList.toggle('open');
+          menuButton.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        navLinks.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            menuButton.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
